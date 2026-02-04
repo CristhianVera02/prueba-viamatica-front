@@ -1,0 +1,37 @@
+<mat-card>
+  <h3>Gestion de Salas</h3>
+
+  <form class="row g-3">
+    <mat-form-field class="col-md-6">
+      <input matInput placeholder="Nombre" [(ngModel)]="sala.nombre" name="nombre">
+    </mat-form-field>
+
+    <mat-form-field class="col-md-5">
+      <mat-label>Estado</mat-label>
+      <mat-select [(ngModel)]="sala.estado" name="estado">
+        <mat-option [value]="true">Activo</mat-option>
+        <mat-option [value]="false">Inactivo</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="save()">Guardar</button>
+  </form>
+
+  <table mat-table [dataSource]="salas" class="mt-4 w-100">
+    <ng-container matColumnDef="nombre">
+      <th mat-header-cell *matHeaderCellDef>Nombre</th>
+      <td mat-cell *matCellDef="let p">{{ p.nombre }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef>Acciones</th>
+      <td mat-cell *matCellDef="let p">
+        <button mat-button (click)="edit(p)">Editar</button>
+        <button mat-button color="warn" (click)="delete(p.idSala)">Eliminar</button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['nombre','acciones']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['nombre','acciones'];"></tr>
+  </table>
+</mat-card>

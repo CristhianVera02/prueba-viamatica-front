@@ -1,0 +1,43 @@
+<mat-card>
+  <mat-card-title>Asignar película a sala</mat-card-title>
+
+  <form [formGroup]="form" (ngSubmit)="asignar()">
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Película</mat-label>
+      <mat-select formControlName="idPelicula">
+        <mat-option *ngFor="let p of peliculas" [value]="p.id">
+          {{ p.nombre }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Sala</mat-label>
+      <mat-select formControlName="idSalaCine">
+        <mat-option *ngFor="let s of salas" [value]="s.id">
+          {{ s.nombre }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Fecha publicación</mat-label>
+      <input matInput [matDatepicker]="fp" formControlName="fechaPublicacion">
+      <mat-datepicker-toggle matSuffix [for]="fp"></mat-datepicker-toggle>
+      <mat-datepicker #fp></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Fecha fin</mat-label>
+      <input matInput [matDatepicker]="ff" formControlName="fechaFin">
+      <mat-datepicker-toggle matSuffix [for]="ff"></mat-datepicker-toggle>
+      <mat-datepicker #ff></mat-datepicker>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit">
+      Asignar
+    </button>
+
+  </form>
+</mat-card>

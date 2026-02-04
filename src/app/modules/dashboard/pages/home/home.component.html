@@ -1,0 +1,40 @@
+<mat-sidenav-container class="container">
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <span>Dashboard</span>
+      <span class="spacer"></span>
+    </mat-toolbar>
+
+    <div class="content p-4">
+      <div class="row">
+        <div class="col-md-4">
+          <mat-card class="card">
+            <mat-card-title>Total Salas</mat-card-title>
+            <mat-card-content>
+              <h2>{{ totalSalas }}</h2>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <div class="col-md-4">
+          <mat-card class="card">
+            <mat-card-title>Salas Disponibles</mat-card-title>
+            <mat-card-content>
+              <h2>{{ salasDisponibles }}</h2>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <div class="col-md-4">
+          <mat-card class="card">
+            <mat-card-title>Total Películas</mat-card-title>
+            <mat-card-content>
+              <h2>{{ totalPeliculas }}</h2>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
